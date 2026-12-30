@@ -778,6 +778,16 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
 @media (max-width: 899px) { .who { width: 100%; } }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 14px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; }
 .toast.on { opacity: 1; }
+:root { --hl: var(--accent); }
+:root[data-palette="koi"] { --hl: #e04a1f; }
+:root[data-palette="bluetang"] { --hl: #c99700; }
+:root[data-palette="sockeye"] { --hl: #c8322d; }
+:root[data-palette="betta"] { --hl: #c22a48; }
+:root[data-palette="seahorse"] { --hl: #d98a00; }
+.plant .unit.is-active .ln, .plant .unit.is-active .ln-thin, .plant .unit.is-active .bag, .plant .unit.is-active .pipe-o, .plant .unit.is-active .rungs { stroke: var(--hl) !important; }
+.plant .unit.is-active .ln { stroke-width: 3.2 !important; }
+.plant .unit.is-active .lbl { fill: var(--hl) !important; }
+.plant .unit.is-active { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--hl) 55%, transparent)); }
 .legal { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
 </style>
 </head>
