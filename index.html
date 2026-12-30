@@ -789,6 +789,20 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
 .plant .unit.is-active .ln { stroke-width: 3.2 !important; }
 .plant .unit.is-active .lbl { fill: var(--hl) !important; }
 .plant .unit.is-active { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--hl) 55%, transparent)); }
+.unit-info-wrap.idle .unit-info { display: none; }
+.unit-info-wrap:not(.idle) .who { display: none; }
+.who { margin-top: 0; }
+.who-hint { font-size: 12px; color: var(--accent); margin: 8px 0 0; }
+.legal-d { position: fixed; left: 16px; bottom: 10px; z-index: 15; font-size: 11px; color: var(--muted); }
+.legal-d summary { cursor: pointer; list-style: none; opacity: .7; }
+.legal-d summary::-webkit-details-marker { display: none; }
+.legal-d p { position: absolute; bottom: 100%; left: 0; width: 280px; margin: 0 0 6px; padding: 8px 10px; background: var(--surface); border: 1px solid var(--rule); line-height: 1.4; }
+@media (min-width: 900px) and (max-height: 820px) {
+  .who li span { display: none; }
+  .who li { padding: 4px 0; }
+  :root[data-style="sketch"] .hero-card h1 { font-size: 32px; }
+  .oneline-caps li { padding-top: 5px; padding-bottom: 5px; }
+}
 .legal { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
 </style>
 </head>
@@ -819,7 +833,6 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
             <li>Technology due diligence</li><li>Plant design and build</li><li>Project management</li><li>Labs, testing and product development</li><li>Mass and heat balance</li><li>Emissions and MRV</li>
           </ul>
           <p class="creds"><strong>Sam Van Wesenbeeck, M.Eng.</strong> 10+ years in pyrolysis and carbon products, continuous and batch. Ex Novocarbo (Head of Technology), co-founder Carbo Culture, Hawaii Natural Energy Institute.</p>
-      <p class="legal">Kona Works is a trade name of IRO IRO BV, Hoogstepuntlaan 12, 3212 Lubbeek, Belgium. KBO 0478.505.156.</p>
           </div>
           <div class="hs-c">
           <a class="cta" href="mailto:sam@konaworks.be">sam@konaworks.be <span aria-hidden="true">&rarr;</span></a>
@@ -829,7 +842,7 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
           <div id="game-panel" aria-live="polite" hidden></div>
         </div>
       </div>
-      <svg class="plant" viewBox="0 -80 2000 690" preserveAspectRatio="xMidYMid meet" role="group" aria-labelledby="pl-title pl-desc">
+      <svg class="plant" viewBox="0 -40 2000 650" preserveAspectRatio="xMidYMid meet" role="group" aria-labelledby="pl-title pl-desc">
         <title id="pl-title">Generic carbonization plant, side elevation</title>
         <desc id="pl-desc">Line drawing of a generic plant from left to right: feed hopper and conveyor, rotary dryer, indirectly heated reactor with a combustion chamber and stack behind it, a duct returning heat to the dryer, a char cooling screw, screening and agglomeration, and outloading to a bulk silo and big bags. Each unit can be selected for a short note.</desc>
         <defs>
@@ -1067,7 +1080,7 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
         <path class="ground-hatch" d="M-40,538 H2040"/>
       </svg>
       <p class="figcap">Fig. 1. Generic carbonization plant, side elevation. Not to scale. Hover or tap a unit.</p>
-      <div class="unit-info-wrap">
+      <div class="unit-info-wrap idle">
         <div class="unit-info" aria-live="polite">
           <div class="hud" id="hud" hidden>
             <div class="hud-row"><span>Shift clock</span><b id="hud-clock">06:00</b></div>
@@ -1082,12 +1095,13 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
         <div class="who">
           <p class="who-h">Who I work with</p>
           <ul>
-            <li><b>Equipment manufacturers</b> improving a reactor or product line</li>
-            <li><b>Project developers</b> choosing technology and getting it built</li>
-            <li><b>Plant owners and operators</b> with a plant that underperforms</li>
-            <li><b>Investors and lenders</b> who need an independent technical check</li>
-            <li><b>Mills and biomass owners</b> with residues to turn into carbon products</li>
+            <li title="Equipment manufacturers improving a reactor or product line"><b>Equipment manufacturers</b> <span>improving a reactor or product line</span></li>
+            <li title="Project developers choosing technology and getting it built"><b>Project developers</b> <span>choosing technology and getting it built</span></li>
+            <li title="Plant owners and operators with a plant that underperforms"><b>Plant owners and operators</b> <span>with a plant that underperforms</span></li>
+            <li title="Investors and lenders who need an independent technical check"><b>Investors and lenders</b> <span>who need an independent technical check</span></li>
+            <li title="Mills and biomass owners with residues to turn into carbon products"><b>Mills and biomass owners</b> <span>with residues to turn into carbon products</span></li>
           </ul>
+          <p class="who-hint">Tap any part of the plant to see what makes it work.</p>
         </div>
       </div>
     </section>
@@ -1331,6 +1345,7 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
   bs.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.pal); }); });
 })();
 </script>
+<details class="legal-d"><summary>Legal</summary><p>Kona Works is a trade name of IRO IRO BV, Hoogstepuntlaan 12, 3212 Lubbeek, Belgium. KBO 0478.505.156.</p></details>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function () {
@@ -1343,6 +1358,14 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
       else say("Email: " + addr);
     });
   });
+})();
+</script>
+<script>
+(function () {
+  var w = document.querySelector(".unit-info-wrap"), hud = document.getElementById("hud"), plant = document.querySelector(".plant");
+  document.querySelectorAll(".unit").forEach(function (u) { ["mouseenter","focus","click"].forEach(function (ev) { u.addEventListener(ev, function () { w.classList.remove("idle"); }); }); });
+  plant.addEventListener("mouseleave", function () { if (hud.hidden) w.classList.add("idle"); });
+  new MutationObserver(function () { if (!hud.hidden) w.classList.remove("idle"); else w.classList.add("idle"); }).observe(hud, { attributes: true, attributeFilter: ["hidden"] });
 })();
 </script>
 </body>
