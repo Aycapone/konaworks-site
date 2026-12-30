@@ -804,6 +804,11 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
   :root[data-style="sketch"] .hero-card h1 { font-size: 32px; }
   .oneline-caps li { padding-top: 5px; padding-bottom: 5px; }
 }
+.alarm-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: background .15s, transform .15s; }
+.alarm-btn:hover { background: color-mix(in srgb, var(--alarm) 16%, var(--surface)); transform: translateX(2px); }
+.alarm-btn .ab-go { flex: none; background: var(--alarm); color: #fff; font-size: 13px; font-weight: 600; padding: 6px 11px; white-space: nowrap; }
+@keyframes kw-callout { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--alarm) 45%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--alarm) 0%, transparent); } }
+@media (prefers-reduced-motion: no-preference) { .alarms.fresh .alarm-btn { animation: kw-callout 1.3s ease-in-out infinite; } }
 .legal { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
 </style>
 </head>
@@ -1242,8 +1247,8 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
     var h = '<p class="g-eyebrow">Shift running</p>';
     if (!S.active.length) h += '<h2>All quiet. Watch the line.</h2><p>When a unit turns red, click it and pick the fix. A wrong call or a slow one costs production, and sometimes the equipment.</p>';
     else {
-      h += '<h2>' + (S.active.length > 1 ? "Two alarms" : "Alarm") + '. Pick one.</h2><div class="alarms">';
-      S.active.forEach(function (a) { h += '<button type="button" class="alarm-btn" data-act="open" data-unit="' + a.f.u + '"><b>' + NAMES[a.f.u] + '</b>' + a.f.t + '</button>'; });
+      h += '<h2>' + (S.active.length > 1 ? "Two alarms. Click one to fix it." : "Alarm. Click it to fix it.") + '</h2><div class="alarms' + (window.__kwClicked ? '' : ' fresh') + '">';
+      S.active.forEach(function (a) { h += '<button type="button" class="alarm-btn" data-act="open" data-unit="' + a.f.u + '"><span class="ab-txt"><b>' + NAMES[a.f.u] + '</b>' + a.f.t + '</span><span class="ab-go">Fix it &rarr;</span></button>'; });
       h += '</div>';
     }
     setCard(h + STOP);
@@ -1349,6 +1354,7 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
 <details class="legal-d"><summary>Legal</summary><p>Kona Works is a trade name of IRO IRO BV, Hoogstepuntlaan 12, 3212 Lubbeek, Belgium. KBO 0478.505.156.</p></details>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".alarm-btn")) window.__kwClicked = true; }, true);
 (function () {
   var t = document.getElementById("toast"), h;
   document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
