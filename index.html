@@ -764,6 +764,17 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
 .lbl { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
 [data-unit="feed"] .lbl, [data-unit="dryer"] .lbl, [data-unit="combustion"] .lbl, [data-unit="reactor"] .lbl { stroke: none; }
 @media (max-width: 899px) { .plant { height: auto !important; aspect-ratio: 2000 / 600 !important; margin: 8px 0 0; } .hero-card-wrap { margin-bottom: 0; } }
+.swatches { display: inline-flex; gap: 5px; margin-left: 18px; vertical-align: middle; }
+.swatches button { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 1px solid var(--rule); cursor: pointer; }
+.swatches button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.swatches button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.unit-info-wrap { flex-direction: column; }
+.who { pointer-events: auto; margin-top: 16px; }
+.who .who-h { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.who ul { list-style: none; margin: 0; padding: 0; }
+.who li { font-size: 13px; line-height: 1.35; color: var(--muted); padding: 5px 0; border-top: 1px solid var(--rule); }
+.who li b { color: var(--ink); font-weight: 500; }
+@media (max-width: 899px) { .who { width: 100%; } }
 .legal { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
 </style>
 </head>
@@ -775,6 +786,8 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
     <nav aria-label="Sections">
       <a href="mailto:sam@konaworks.be">Contact</a>
       <a href="#top" data-act="start">Play a shift</a>
+    
+      <span class="swatches" role="group" aria-label="Colours"><button type="button" data-pal="paper" title="Paper" aria-label="Paper colours" style="background:linear-gradient(135deg,#c2410c 50%,#f4efe4 50%)"></button><button type="button" data-pal="koi" title="Koi" aria-label="Koi colours" style="background:linear-gradient(135deg,#2a7079 50%,#f45a2a 50%)"></button><button type="button" data-pal="bluetang" title="Blue tang" aria-label="Blue tang colours" style="background:linear-gradient(135deg,#2448a8 50%,#f2c200 50%)"></button><button type="button" data-pal="sockeye" title="Sockeye" aria-label="Sockeye colours" style="background:linear-gradient(135deg,#c8322d 50%,#ef7f77 50%)"></button><button type="button" data-pal="betta" title="Betta" aria-label="Betta colours" style="background:linear-gradient(135deg,#323f82 50%,#c22a48 50%)"></button><button type="button" data-pal="seahorse" title="Seahorse" aria-label="Seahorse colours" style="background:linear-gradient(135deg,#2a6470 50%,#f2ac3c 50%)"></button></span>
     </nav>
   </header>
 
@@ -784,14 +797,14 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
         <div class="hero-card">
           <div id="hero-static">
           <div class="hs-a">
-          <h1>Carbonization and pyrolysis <em>plant engineering</em></h1>
-          <p class="strap">Independent engineer for biochar and pyrolysis plants. From due diligence to commissioning.</p>
+          <h1>Carbonization engineering for <em>biochar, charcoal and carbon products</em></h1>
+          <p class="strap">Independent engineer and project lead. From the lab and due diligence to a running plant.</p>
           </div>
           <div class="hs-b">
           <ul class="oneline-caps">
-            <li>Technology due diligence</li><li>Mass and heat balance</li><li>Retrofit and commissioning</li><li>Emissions and MRV</li>
+            <li>Technology due diligence</li><li>Plant design and build</li><li>Project management</li><li>Labs, testing and product development</li><li>Mass and heat balance</li><li>Emissions and MRV</li>
           </ul>
-          <p class="creds"><strong>Sam Van Wesenbeeck, M.Eng.</strong> 10+ years in pyrolysis. Ex Novocarbo (Head of Technology), co-founder Carbo Culture, Hawaii Natural Energy Institute.</p>
+          <p class="creds"><strong>Sam Van Wesenbeeck, M.Eng.</strong> 10+ years in pyrolysis and carbon products, continuous and batch. Ex Novocarbo (Head of Technology), co-founder Carbo Culture, Hawaii Natural Energy Institute.</p>
       <p class="legal">Kona Works is a trade name of IRO IRO BV, Hoogstepuntlaan 12, 3212 Lubbeek, Belgium. KBO 0478.505.156.</p>
           </div>
           <div class="hs-c">
@@ -1052,6 +1065,16 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
           <p class="unit-name" id="unit-name">Select a unit</p>
           <p class="unit-text" id="unit-text">Tap a unit to see what makes it work.</p>
         </div>
+        <div class="who">
+          <p class="who-h">Who I work with</p>
+          <ul>
+            <li><b>Equipment manufacturers</b> improving a reactor or product line</li>
+            <li><b>Project developers</b> choosing technology and getting it built</li>
+            <li><b>Plant owners and operators</b> with a plant that underperforms</li>
+            <li><b>Investors and lenders</b> who need an independent technical check</li>
+            <li><b>Mills and biomass owners</b> with residues to turn into carbon products</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -1283,6 +1306,15 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
   });
   setInterval(tick, TICK * 1000);
   setTimeout(function () { document.documentElement.classList.add("drawn"); }, 3500);
+})();
+</script>
+<script>
+(function () {
+  var root = document.documentElement, bs = document.querySelectorAll(".swatches button");
+  function set(p) { root.setAttribute("data-palette", p); bs.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.pal === p ? "true" : "false"); }); try { localStorage.setItem("kw-pal", p); } catch (e) {} }
+  var saved = null; try { saved = localStorage.getItem("kw-pal"); } catch (e) {}
+  set(saved && document.querySelector('.swatches [data-pal="' + saved + '"]') ? saved : "paper");
+  bs.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.pal); }); });
 })();
 </script>
 </body>
