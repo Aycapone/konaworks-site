@@ -1431,7 +1431,22 @@ document.addEventListener("click", function (e) { if (e.target.closest && e.targ
 (function () {
   var w = document.querySelector(".unit-info-wrap"), hud = document.getElementById("hud"), plant = document.querySelector(".plant");
   document.querySelectorAll(".unit").forEach(function (u) { ["mouseenter","focus","click"].forEach(function (ev) { u.addEventListener(ev, function () { w.classList.remove("idle"); }); }); });
-  plant.addEventListener("mouseleave", function () { if (hud.hidden) w.classList.add("idle"); });
+  (function () {
+    var us = Array.prototype.slice.call(document.querySelectorAll(".plant .unit")); if (!us.length) return;
+    var NS = "http://www.w3.org/2000/svg", layer = document.createElementNS(NS, "g"), par = us[0].parentNode;
+    layer.setAttribute("class", "hits"); layer.setAttribute("aria-hidden", "true");
+    us.map(function (u) { var bb = u.getBBox(); return { u: u, bb: bb, a: bb.width * bb.height }; })
+      .sort(function (x, y) { return y.a - x.a; })
+      .forEach(function (o) {
+        var r = document.createElementNS(NS, "rect"), bb = o.bb;
+        r.setAttribute("x", bb.x - 8); r.setAttribute("y", bb.y - 8); r.setAttribute("width", bb.width + 16); r.setAttribute("height", bb.height + 16);
+        r.setAttribute("fill", "transparent"); r.style.cursor = "pointer";
+        r.addEventListener("click", function () { o.u.dispatchEvent(new MouseEvent("click", { bubbles: true })); });
+        layer.appendChild(r);
+      });
+    par.insertBefore(layer, par.firstChild);
+  })();
+  plant.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && hud.hidden) w.classList.add("idle"); });
   new MutationObserver(function () { if (!hud.hidden) w.classList.remove("idle"); else w.classList.add("idle"); }).observe(hud, { attributes: true, attributeFilter: ["hidden"] });
 })();
 </script>
