@@ -1390,6 +1390,13 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
     units[k].addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") openAlarm(k); });
     if (badges[k]) badges[k].addEventListener("click", function () { openAlarm(k); });
   });
+  if (/[?&]shift(=|&|$)/.test(location.search)) {
+    setCard('<p class="g-eyebrow">pyrolys.ing</p><h2>Don\u2019t burn it. Try pyrolys.ing.</h2>' +
+      '<p>You run a carbonization plant for one 8-hour shift, at 0.5 t of char an hour. When a unit turns red, tap it and pick the fix. Wrong or slow calls cost production, and sometimes the equipment.</p>' +
+      '<div class="g-actions"><button type="button" class="btn" data-act="start">Start the shift</button><button type="button" class="g-link" data-act="leave">See what Kona Works does</button></div>');
+    document.documentElement.classList.add("shift-entry");
+    setTimeout(function () { if (window.innerWidth < 900) document.querySelector(".hero-band").scrollIntoView({ block: "start" }); }, 300);
+  }
   setInterval(tick, TICK * 1000);
   setTimeout(function () { document.documentElement.classList.add("drawn"); }, 3500);
 })();
