@@ -687,7 +687,7 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
 .plant .unit.is-trip .ln { fill: color-mix(in srgb, var(--alarm) 55%, #000) !important; }
 .fx { display: none; pointer-events: none; } .fx.on { display: inline; }
 .flame-o { fill: var(--alarm); stroke: var(--ink); stroke-width: 1.5; } .flame-i { fill: #ffb000; }
-#kw-smoke circle { fill: #4a4a4a; } .fx .sm { opacity: 0.5; }
+#kw-smoke circle { fill: color-mix(in srgb, var(--ink) 18%, var(--bg)); stroke: var(--ink); stroke-width: 1.6; } .fx .sm { opacity: 0.85; }
 .plant .unit { transform-box: view-box; }
 .unit.is-broken[data-unit="stack"] { transform-origin: 1000px 890px; transform: rotate(12deg); }
 .unit.is-broken[data-unit="feed"] { transform-origin: 140px 890px; transform: rotate(-7deg); }
@@ -814,6 +814,8 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
 .alarm-btn .ab-go { flex: none; background: var(--alarm); color: #fff; font-size: 13px; font-weight: 600; padding: 6px 11px; white-space: nowrap; }
 @keyframes kw-callout { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--alarm) 45%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--alarm) 0%, transparent); } }
 @media (prefers-reduced-motion: no-preference) { .alarms.fresh .alarm-btn { animation: kw-callout 1.3s ease-in-out infinite; } }
+.plant .unit.is-broken { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--alarm) 60%, transparent)); }
+.plant .unit.is-broken .ln, .plant .unit.is-broken .ln-thin { stroke: var(--alarm) !important; }
 .legal { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
 </style>
 </head>
@@ -1070,14 +1072,14 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
           <use href="#kw-tuft" class="kw-g3" transform="translate(1918,530) scale(0.8)"/>
         </g>
         <g class="sk" aria-hidden="true" transform="translate(625,530) scale(1.5) translate(-625,-530)"><circle class="ln" cx="625" cy="452" r="11"/><path class="ln-thin" d="M625,463 V502 M625,502 L614,530 M625,502 L636,530 M625,474 L609,490 M625,474 L643,482"/><rect class="ln" x="641" y="472" width="13" height="17"/></g>
-        <g class="fx" data-fx="dryer" aria-hidden="true"><g transform="translate(440,302)"><use class="fl" href="#kw-flame"/></g><g transform="translate(525,302) scale(0.8)"><use class="fl" href="#kw-flame"/></g></g>
-        <g class="fx" data-fx="heat" aria-hidden="true"><g transform="translate(620,198)"><use class="fl" href="#kw-flame"/></g><g transform="translate(500,240) scale(0.7)"><use class="fl" href="#kw-flame"/></g></g>
-        <g class="fx" data-fx="reactor" aria-hidden="true"><g transform="translate(780,272)"><use class="fl" href="#kw-flame"/></g><g transform="translate(900,272) scale(0.85)"><use class="fl" href="#kw-flame"/></g><g transform="translate(1010,272)"><use class="fl" href="#kw-flame"/></g></g>
-        <g class="fx" data-fx="combustion" aria-hidden="true"><g transform="translate(830,172)"><use class="fl" href="#kw-flame"/></g><g transform="translate(905,172) scale(0.8)"><use class="fl" href="#kw-flame"/></g></g>
+        <g class="fx" data-fx="dryer" aria-hidden="true"><g transform="translate(440,302)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g><g transform="translate(525,302) scale(0.8)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g></g>
+        <g class="fx" data-fx="heat" aria-hidden="true"><g transform="translate(620,198)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g><g transform="translate(500,240) scale(0.7)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g></g>
+        <g class="fx" data-fx="reactor" aria-hidden="true"><g transform="translate(780,272)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g><g transform="translate(900,272) scale(0.85)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g><g transform="translate(1010,272)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g></g>
+        <g class="fx" data-fx="combustion" aria-hidden="true"><g transform="translate(830,172)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g><g transform="translate(905,172) scale(0.8)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g></g>
         <g class="fx" data-fx="stack" aria-hidden="true"><g transform="translate(1000,30)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g></g>
         <g class="fx" data-fx="fgt" aria-hidden="true"><g transform="translate(1160,110)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g></g>
-        <g class="fx" data-fx="cooling" aria-hidden="true"><g transform="translate(1190,432) scale(0.7)"><use class="fl" href="#kw-flame"/></g><g transform="translate(1270,420)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g></g>
-        <g class="fx" data-fx="out" aria-hidden="true"><g transform="translate(1860,354)"><use class="fl" href="#kw-flame"/></g><g transform="translate(1962,374) scale(0.8)"><use class="fl" href="#kw-flame"/></g></g>
+        <g class="fx" data-fx="cooling" aria-hidden="true"><g transform="translate(1190,432) scale(0.7)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g><g transform="translate(1270,420)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g></g>
+        <g class="fx" data-fx="out" aria-hidden="true"><g transform="translate(1860,354)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g><g transform="translate(1962,374) scale(0.8)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g></g>
         <g class="fx" data-fx="feed" aria-hidden="true"><g transform="translate(300,330)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/></g></g>
         <g class="fx" data-fx="post" aria-hidden="true"><g transform="translate(1495,300)"><use class="sm" href="#kw-smoke"/><use class="sm s2" href="#kw-smoke"/><use class="sm s3" href="#kw-smoke"/></g></g>
 <g class="badge" data-for="feed" transform="translate(140,330)"><circle class="b-bg" r="22"/><circle class="b-ring" r="19" transform="rotate(-90)"/><circle class="b-core" r="13"/><text class="b-t" y="6" text-anchor="middle">!</text></g>
