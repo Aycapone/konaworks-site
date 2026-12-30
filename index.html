@@ -765,7 +765,8 @@ button.cta { font-family: var(--font-body); background: none; border-top: 0; bor
 [data-unit="feed"] .lbl, [data-unit="dryer"] .lbl, [data-unit="combustion"] .lbl, [data-unit="reactor"] .lbl { stroke: none; }
 @media (max-width: 899px) { .plant { height: auto !important; aspect-ratio: 2000 / 600 !important; margin: 8px 0 0; } .hero-card-wrap { margin-bottom: 0; } }
 .swatches { display: inline-flex; gap: 5px; margin-left: 18px; vertical-align: middle; }
-.pal-name { font-size: 12px; color: var(--muted); margin-left: 4px; white-space: nowrap; }
+.swatches { position: relative; }
+.pal-name { position: absolute; top: 100%; right: 0; margin-top: 1px; font-size: 11px; line-height: 1; color: var(--muted); white-space: nowrap; pointer-events: none; }
 .swatches button { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 1px solid var(--rule); cursor: pointer; }
 .swatches button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
 .swatches button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
