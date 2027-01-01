@@ -220,6 +220,16 @@ footer details p { max-width: 42em; margin-top: 8px; }
   .plant .lbl { display: none; }
   .ln { stroke-width: 4.5; } .ln-thin, .bag { stroke-width: 3.5; } .ground { stroke-width: 6; }
 }
+@media (max-width: 559px) {
+  .top { position: relative; padding-bottom: 6px; }
+  .swatches { position: absolute; top: 34px; right: var(--pad); }
+  .fish-hint { left: auto; right: 0; top: auto; bottom: calc(100% + 4px); margin-left: 0 !important; }
+  .fish-hint svg.fh-m { display: none; }
+  .pal-name { left: auto; right: 0; }
+  .hero-card { padding: 18px var(--pad) 22px; }
+  #hero-static { gap: 12px; }
+}
+@media (max-width: 899px) { .plant { margin-top: 14px; } .unit-info-wrap { order: 2; padding: 10px var(--pad) 14px; min-height: 88px; } }
 </style>
 </head>
 <body>
