@@ -119,6 +119,7 @@ footer { padding: 0 var(--pad) 28px; font-size: 15px; display: flex; flex-wrap: 
 footer summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; list-style: none; }
 footer summary::-webkit-details-marker { display: none; }
 footer details p { max-width: 42em; margin-top: 8px; }
+.li { align-self: start; margin-right: auto; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .mt-note { background: none; border: 0; padding: 0; text-align: left; align-self: start; }
 .mt-note:hover { text-decoration: underline; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; font-size: 16px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 50; }
@@ -457,6 +458,7 @@ footer details p { max-width: 42em; margin-top: 8px; }
 
 <footer>
   <details class="legal-d"><summary>Legal</summary><p>Kona Works is a trade name of IRO IRO BV, Hoogstepuntlaan 12, 3212 Lubbeek, Belgium. KBO 0478.505.156.<br><br>Privacy: no cookies, no tracking. If you email us, we use your details only to reply and work with you. GitHub hosts this site and may log IP addresses for security. Questions: sam@konaworks.be</p></details>
+  <a class="li" href="https://www.linkedin.com/in/samvanwesenbeeck/" target="_blank" rel="me noopener">LinkedIn</a>
   <button type="button" class="mt-note" id="mt-note" lang="en" hidden></button>
 </footer>
 
